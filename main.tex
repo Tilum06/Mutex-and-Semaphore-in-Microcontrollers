@@ -1,0 +1,106 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usefonttheme{structurebold}
+\usefonttheme[onlymath]{serif}
+
+\definecolor{BKTemplate}{rgb}{0.11765, 0.30588, 0.47451}
+\usecolortheme[named=BKTemplate]{structure}
+\setbeamercolor{title}{fg=BKTemplate,bg=}
+\setbeamertemplate{caption}[numbered]
+
+% Engine-adaptive font configuration
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{fontspec}
+  \setmainfont{Noto Sans}
+  \setsansfont{Noto Sans}
+  \setmonofont{Noto Sans Mono}
+\else\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{Noto Sans}
+  \setsansfont{Noto Sans}
+  \setmonofont{Noto Sans Mono}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5,T1]{fontenc}
+\fi\fi
+
+\usepackage[english,vietnamese]{babel}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,calc,decorations.pathreplacing}
+\usepackage{listings}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Code listing configuration
+\lstset{
+  basicstyle=\ttfamily\fontsize{6.8}{8.2}\selectfont,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray!70!black},
+  stringstyle=\color{red!70!black},
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{BKTemplate!5},
+  rulecolor=\color{BKTemplate!40},
+  tabsize=2,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true
+}
+\lstdefinestyle{dense}{basicstyle=\ttfamily\fontsize{6.2}{7.2}\selectfont}
+
+% HCMUT backgrounds (skipped silently if the image files are missing)
+\newcommand{\setHCMUTFrontBackground}{%
+  \setbeamertemplate{background canvas}{%
+    \IfFileExists{images/FrontBackground.pdf}{%
+      \includegraphics[width=\paperwidth,height=\paperheight]{images/FrontBackground.pdf}%
+    }{}%
+  }%
+}
+\newcommand{\setHCMUTInnerBackground}{%
+  \setbeamertemplate{background canvas}{%
+    \IfFileExists{images/Background.pdf}{%
+      \includegraphics[width=\paperwidth,height=\paperheight]{images/Background.pdf}%
+    }{}%
+  }%
+}
+
+%------------------------------------------------------------
+% Title: edit the course, topic, subtitle, author and date below.
+% Thay các placeholder trong dấu ngoặc vuông bằng thông tin bài mới.
+%------------------------------------------------------------
+\title[Mutex and Semaphore]
+{%
+  \texorpdfstring{%
+    \vspace*{0.8cm}\\
+    \textbf{VI XỬ LÝ -- VI ĐIỀU KHIỂN}\\[0.22cm]
+    \Large\textbf{Mutex and Semaphore in Microcontrollers}%
+  }{Mutex and Semaphore in Microcontrollers}%
+}
+\subtitle{STM32 + FreeRTOS}
+\author[Nhóm 3 thành viên]
+{%
+  \texorpdfstring{%
+    \textbf{[Người 1] -- [Người 2] -- [Người 3]}\\
+    \textbf{Giảng viên: [Họ và tên]}%
+  }{[Người 1], [Người 2], [Người 3], Giảng viên: [Họ và tên]}%
+}
+\date{[Ngày trình bày]}
+
+\begin{document}
+
+\input{sections/opening.tex}
+\input{sections/mutex.tex}
+\input{sections/semaphore.tex}
+\input{sections/demo.tex}
+
+\end{document}
