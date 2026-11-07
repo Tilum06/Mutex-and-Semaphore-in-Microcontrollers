@@ -27,6 +27,9 @@ Seminar/
 │   ├── semaphore.tex
 │   └── demo.tex
 ├── images/
+│   ├── mutex/
+│   ├── semaphore/
+│   ├── demo/
 │   ├── Background.pdf
 │   └── FrontBackground.pdf
 ├── .vscode/
@@ -64,10 +67,85 @@ Nếu muốn giữ nguyên một ý hoặc có yêu cầu về hình/bảng, hã
 - Đính kèm nguồn tài liệu, tên API và code đã kiểm tra khi có.
 - Với demo, ghi thiết bị, cách chạy và dữ liệu thực tế; phân biệt rõ kết quả mong đợi
   với kết quả đã quan sát. Chỗ chưa làm hoặc chưa xác minh ghi `TODO`.
-- Lưu tài nguyên trong `images/`, dùng tên không dấu có tiền tố phần mình,
+- Lưu tài nguyên trong `images/mutex/`, `images/semaphore/` hoặc `images/demo/`
+  theo phần được phân công, dùng tên không dấu có tiền tố phần mình,
   ví dụ `mutex_flow.png`, `semaphore_timeline.pdf`, `demo_uart_log.png`.
-  Ghi đường dẫn tính từ thư mục project trong Markdown, ví dụ `images/demo_uart_log.png`,
+  Ghi đường dẫn tương đối từ file Markdown, ví dụ `../images/demo/demo_uart_log.png`,
   để Codex tìm đúng file. Không ghi đè `Background.pdf` và `FrontBackground.pdf`.
+
+## Quản lý hình ảnh và sơ đồ minh họa
+
+### Hình ảnh có sẵn
+
+Mỗi thành viên lưu hình ảnh vào thư mục của phần mình:
+
+| Thư mục | Thành viên |
+| --- | --- |
+| `images/mutex/` | Người 1 |
+| `images/semaphore/` | Người 2 |
+| `images/demo/` | Người 3 |
+
+Mỗi thư mục có file `.gitkeep` để Git lưu được thư mục khi chưa có hình ảnh.
+
+Tham chiếu ảnh bằng đường dẫn tương đối **từ file Markdown**. Ví dụ trong
+`content/mutex.md`:
+
+```markdown
+## Race Condition
+
+Hai task cùng truy cập một biến dùng chung.
+
+![Race Condition](../images/mutex/race_condition.png)
+```
+
+- Thành viên tự thêm hình vào thư mục tương ứng trong `images/` và commit/push
+  cùng nội dung Markdown. Ghi nguồn hình khi sử dụng.
+- Codex phải dùng đúng hình được tham chiếu; được căn chỉnh, thay đổi kích thước
+  và bố cục trên slide, nhưng không tự ý chỉnh sửa hoặc thay thế nội dung hình gốc.
+- Ưu tiên PNG, JPG hoặc PDF để tương thích pdfLaTeX.
+- Không dùng URL trực tiếp làm đường dẫn hình khi biên dịch slide.
+
+### Sơ đồ cần Codex vẽ
+
+Nếu chưa có hình, mô tả chi tiết sơ đồ mong muốn ngay trong Markdown. Codex sẽ
+tự vẽ bằng TikZ hoặc phương pháp phù hợp với template. Ví dụ:
+
+```markdown
+## Mutex Working Mechanism
+
+Giải thích cách Mutex bảo vệ Critical Section.
+
+### Hình minh họa mong muốn
+
+- Loại hình: Timeline.
+- Thành phần: Task A, Task B và Mutex.
+- Ban đầu Mutex đang available.
+- Task A lấy Mutex và vào Critical Section.
+- Task B yêu cầu Mutex nhưng phải chờ.
+- Task A giải phóng Mutex.
+- Task B lấy Mutex và tiếp tục thực thi.
+
+Yêu cầu:
+- Timeline nằm ngang, thời gian từ trái sang phải.
+- Thể hiện rõ thời điểm Take/Give.
+- Phân biệt trạng thái đang thực thi và đang chờ.
+```
+
+- Mô tả các thành phần, mối quan hệ và trình tự hoạt động; có thể thêm yêu cầu
+  về bố cục, màu sắc hoặc nhãn.
+- Codex phải bảo đảm sơ đồ chính xác về mặt kỹ thuật. Nếu thiếu thông tin quan trọng,
+  ghi `TODO` hoặc nêu rõ điểm cần làm rõ, không tự bịa chi tiết.
+- Không bắt buộc có hình minh họa trên mọi slide.
+
+### Nguyên tắc chung
+
+- `content/*.md` chủ yếu chứa nội dung và kịch bản thuyết trình, không phải bản thiết kế slide.
+- Hình có sẵn được tham chiếu bằng Markdown; sơ đồ chưa có được mô tả bằng ngôn ngữ
+  tự nhiên để Codex tự vẽ.
+- Codex tự quyết định cách bố trí hình phù hợp với nội dung slide, giữ nguyên theme
+  và phong cách thiết kế HCMUT.
+- Không tự tạo hình ảnh kết quả demo hoặc số liệu thực nghiệm chưa được cung cấp.
+- Khi cập nhật slide, giữ lại những hình ảnh đã được thành viên xác nhận.
 
 ## Nhờ Codex tạo hoặc cập nhật slide
 
